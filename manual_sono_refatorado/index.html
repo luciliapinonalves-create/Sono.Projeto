@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Manual Interativo — Sono e Prontidão Operacional (CBMDF)</title>
+  <meta name="description" content="Manual interativo com orientações baseadas em evidências para sono, cochilo breve, treino adaptado, respiração, cafeína e alertas clínicos em contexto operacional." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <button class="iconBtn" id="btnMenu" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false">
+      <span class="icon">☰</span>
+    </button>
+
+    <div class="brand" aria-label="Título do manual">
+      <div class="logo" aria-hidden="true">Zz</div>
+      <div class="brandText">
+        <div class="title">Manual Interativo</div>
+        <div class="subtitle">Sono e Prontidão Operacional</div>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <button class="btn ghost" id="btnTop">Topo</button>
+      <button class="btn danger ghost" id="btnReset">Limpar</button>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="drawer" aria-label="Navegação">
+      <div class="sideHead">
+        <div class="sideTitle">Menu</div>
+        <button class="iconBtn" id="btnClose" aria-label="Fechar menu">
+          <span class="icon">✕</span>
+        </button>
+      </div>
+
+      <nav class="nav">
+        <button class="navItem active" data-view="home">Início</button>
+        <button class="navItem" data-view="sleep">Higiene do sono</button>
+        <button class="navItem" data-view="nap">Power Nap</button>
+        <button class="navItem" data-view="train">Treino adaptado</button>
+        <button class="navItem" data-view="breath">Respiração</button>
+        <button class="navItem" data-view="caffeine">Cafeína</button>
+        <button class="navItem" data-view="disorders">Distúrbios do sono</button>
+        <button class="navItem" data-view="glossary">Legendas</button>
+      </nav>
+
+      <div class="sideCard">
+        <div class="sideCardTitle">Hoje</div>
+        <div class="kv">
+          <div class="k">Risco</div>
+          <div class="v" id="sideRisk">—</div>
+        </div>
+        <div class="kv">
+          <div class="k">Conduta</div>
+          <div class="v" id="sideNext">—</div>
+        </div>
+        <div class="kv">
+          <div class="k">Resumo</div>
+          <div class="v" id="sideSummary">—</div>
+        </div>
+        <p class="muted small">
+          Ferramenta educativa. Não diagnostica e não substitui avaliação profissional.
+        </p>
+      </div>
+
+      <div class="sideCard">
+        <div class="sideCardTitle">Base do manual</div>
+        <p class="muted small">
+          Foco em higiene do sono, trabalho em turnos, cochilo breve, autorregulação e segurança operacional.
+        </p>
+      </div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+
+      <section class="view active" data-view="home">
+        <div class="hero">
+          <div>
+            <h1>Sono e prontidão</h1>
+            <p class="lead">
+              Este manual organiza orientações práticas sobre descanso, recuperação e desempenho em contexto operacional.
+              A lógica é simples: menos sono, mais despertares, maior demanda e mais estresse aumentam o risco de fadiga
+              e exigem condutas mais conservadoras.
+            </p>
+          </div>
+          <div class="heroRight">
+            <span class="chip">Manual educativo</span>
+            <span class="chip">Uso rápido no serviço</span>
+            <span class="chip">Leitura para leigos</span>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Entrada rápida</h2>
+            <p class="sectionLead">
+              Preencha os campos abaixo para gerar um plano do dia. O resultado é uma estimativa educativa de risco de fadiga,
+              não um diagnóstico médico.
+            </p>
+
+            <div class="formGrid">
+              <label>
+                <span>Horas de sono nas últimas 24 horas</span>
+                <input id="qHours" type="number" min="0" max="16" step="0.25" inputmode="decimal" placeholder="Ex.: 6,5" aria-label="Horas de sono nas últimas 24 horas" />
+              </label>
+
+              <label>
+                <span>Despertares durante o sono</span>
+                <input id="qAwakenings" type="number" min="0" max="20" step="1" inputmode="numeric" value="0" aria-label="Número de despertares durante o sono" />
+              </label>
+
+              <label>
+                <span>Demanda do serviço hoje</span>
+                <select id="qDemand" aria-label="Demanda do serviço hoje">
+                  <option value="baixa">Baixa</option>
+                  <option value="media" selected>Média</option>
+                  <option value="alta">Alta</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Nível de estresse hoje</span>
+                <select id="qStress" aria-label="Nível de estresse hoje">
+                  <option value="baixo">Baixo</option>
+                  <option value="medio" selected>Médio</option>
+                  <option value="alto">Alto</option>
+                </select>
+              </label>
+
+              <label class="row">
+                <input id="qCafLate" type="checkbox" aria-label="Houve cafeína nas oito horas antes de dormir" />
+                <span>Houve cafeína nas 8 horas antes de dormir</span>
+              </label>
+
+              <label class="row">
+                <input id="qPain" type="checkbox" aria-label="Dor muscular ou articular relevante hoje" />
+                <span>Há dor muscular ou articular relevante hoje</span>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="btnCalcNow">Gerar plano</button>
+              <button class="btn ghost" id="btnGoSleep">Ir para higiene do sono</button>
+              <button class="btn ghost" id="btnGoNap">Ir para Power Nap</button>
+            </div>
+
+            <div class="infoCard">
+              <div class="infoTitle">Como o plano é calculado</div>
+              <ul class="bullets">
+                <li>Menor tempo total de sono aumenta o risco de fadiga.</li>
+                <li>Muitos despertares sugerem sono mais fragmentado e menos restaurador.</li>
+                <li>Alta demanda, estresse, dor e cafeína muito perto do sono pioram a recuperação.</li>
+                <li>O plano do dia ajuda a orientar prudência operacional, cochilo breve, treino adaptado e cuidado com a cafeína.</li>
+              </ul>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="result">
+              <div class="riskBadge" id="riskBadge">—</div>
+              <div>
+                <div class="big" id="riskTitle">Preencha e gere</div>
+                <div class="muted" id="riskExplain">—</div>
+              </div>
+            </div>
+
+            <div class="plan" id="planBox">
+              <h3>Plano para hoje</h3>
+              <ol id="planList" class="planList"></ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Pontos que mais impactam</h2>
+            <p class="sectionLead">
+              Quando não dá para fazer tudo, priorize o que costuma oferecer maior ganho prático.
+            </p>
+
+            <ul class="bullets">
+              <li><strong>Tempo total de sono:</strong> quando possível, tente garantir duração suficiente e uma janela de descanso minimamente protegida.</li>
+              <li><strong>Ambiente:</strong> escurecer, reduzir ruído, melhorar conforto térmico e ajustar roupa de cama já ajudam muito.</li>
+              <li><strong>Telas e luz intensa:</strong> reduzir estímulos e brilho antes de dormir favorece desaceleração.</li>
+              <li><strong>Cafeína:</strong> funciona como ferramenta de alerta, mas mascara fadiga e pode atrapalhar o sono se usada tarde.</li>
+              <li><strong>Conduta do dia:</strong> após sono ruim, treino pesado e excesso de autoconfiança são combinações meio sabotadoras.</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <div class="inlineCards">
+              <div class="miniCard">
+                <div class="miniTitle">Power Nap</div>
+                <div class="miniBody" id="miniNap">—</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">Treino</div>
+                <div class="miniBody" id="miniTrain">—</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">Cafeína</div>
+                <div class="miniBody" id="miniCaf">—</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="summaryBoard">
+              <h3>Resumo para hoje</h3>
+              <div class="summaryList" id="summaryList"></div>
+            </div>
+
+            <div class="infoCard">
+              <div class="infoTitle">Aviso importante</div>
+              <p class="muted">
+                Este manual oferece orientação geral. Ronco alto, pausas respiratórias, sonolência perigosa, insônia persistente
+                ou queda importante de desempenho pedem avaliação profissional.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="sleep">
+        <h1>Higiene do sono</h1>
+        <p class="lead">
+          O objetivo aqui é facilitar um sono mais consistente e reparador com medidas simples, realistas e aplicáveis no serviço.
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Ambiente e rotina</h2>
+            <div class="cards">
+              <div class="miniCard">
+                <div class="miniTitle">🌡️ Ambiente</div>
+                <div class="miniBody">Procure manter o ambiente fresco, escuro, silencioso e confortável. Ventilação, roupa de cama e conforto térmico contam bastante.</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">💡 Luz</div>
+                <div class="miniBody">Perto do horário de dormir, reduza luz intensa e telas brilhantes. O objetivo é sinalizar ao corpo que a fase de descanso começou.</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">🔇 Ruído</div>
+                <div class="miniBody">Reduza o que for possível dentro da rotina do quartel. Nem todo ruído é controlável, mas pequenas reduções já ajudam.</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">📵 Telas</div>
+                <div class="miniBody">Se der, faça uma transição de 30 a 60 minutos com menos celular, menos conteúdo estimulante e menos brilho.</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Checklist do dia</h2>
+            <div class="checks" id="sleepChecklist"></div>
+            <div class="muted small">Marque o que foi possível fazer hoje. O objetivo é manter constância com medidas simples e realistas.</div>
+          </div>
+
+          <div class="card">
+            <h2>Alimentação e rotina pré-sono</h2>
+            <div class="callout">
+              Refeições muito pesadas, muito gordurosas ou muito próximas do horário de dormir podem aumentar desconforto e piorar a qualidade do sono.
+            </div>
+
+            <ul class="bullets">
+              <li>Evite refeições grandes nas 2 a 3 horas antes de dormir, quando isso for possível.</li>
+              <li>Se precisar comer mais perto do sono, prefira algo mais leve e de digestão mais fácil.</li>
+              <li>Álcool pode dar sensação de sedação, mas tende a fragmentar o sono e piorar a recuperação.</li>
+              <li>Evite usar comida, cafeína ou tela como muleta automática para atravessar toda noite ruim.</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <h2>O que costuma ter mais impacto</h2>
+            <ol class="bullets">
+              <li>Proteger uma janela real de descanso.</li>
+              <li>Reduzir luz intensa e telas perto de dormir.</li>
+              <li>Controlar cafeína ao longo do dia.</li>
+              <li>Deixar o ambiente mais confortável.</li>
+              <li>Usar uma rotina curta de desaceleração.</li>
+            </ol>
+
+            <div class="infoCard">
+              <div class="infoTitle">Resumo rápido</div>
+              <p class="muted">
+                Não é sobre criar um ritual perfeito. É sobre tirar do caminho aquilo que mais sabota o sono e facilitar o que ajuda o corpo a desacelerar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="nap">
+        <h1>Power Nap</h1>
+        <p class="lead">
+          Cochilo breve planejado para melhorar alerta e reduzir sensação de cansaço. O padrão preferencial é curto, especialmente quando existe chance de voltar para tarefa crítica.
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Configurar</h2>
+
+            <div class="napPresets">
+              <button class="presetBtn active" data-min="15">15 min</button>
+              <button class="presetBtn" data-min="20">20 min</button>
+              <button class="presetBtn" data-min="25">25 min</button>
+            </div>
+
+            <div class="formGrid" style="margin-top:12px">
+              <label>
+                <span>Tempo estimado para adormecer</span>
+                <select id="napLatency" aria-label="Tempo estimado para adormecer">
+                  <option value="3">3 min</option>
+                  <option value="5" selected>5 min</option>
+                  <option value="8">8 min</option>
+                  <option value="10">10 min</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Som do timer</span>
+                <select id="napSound" aria-label="Som do timer do power nap">
+                  <option value="on" selected>Ligado</option>
+                  <option value="off">Desligado</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="napUI">
+              <div class="ring" aria-hidden="true">
+                <div class="ringInner">
+                  <div class="timeLg" id="napTime">00:00</div>
+                  <div class="muted small" id="napPhase">Pronto</div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn" id="napStart">Iniciar</button>
+                <button class="btn ghost" id="napPause">Pausar</button>
+                <button class="btn danger ghost" id="napStop">Parar</button>
+              </div>
+            </div>
+
+            <div class="callout" id="napTip">
+              Ao terminar, levante com calma, hidrate-se e evite voltar imediatamente para tarefa crítica nos primeiros minutos.
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Quando usar</h2>
+            <ul class="bullets">
+              <li>Antes de uma janela de maior demanda, se houver oportunidade segura.</li>
+              <li>Após noite ruim ou sono interrompido, quando existe espaço real para cochilo breve.</li>
+              <li>Quando o objetivo é reduzir peso subjetivo do cansaço sem mergulhar em sono mais prolongado.</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <h2>Quando ter mais cautela</h2>
+            <ul class="bullets">
+              <li>Se não há tempo para recuperar a atenção antes de tarefa crítica.</li>
+              <li>Se cochilos longos costumam deixar você grogue ao acordar.</li>
+              <li>Se o cochilo substitui repetidamente a busca por ajuda em caso de sono muito ruim e persistente.</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <h2>Inércia do sono</h2>
+            <p class="muted">
+              Inércia do sono é aquela sensação de lentidão, confusão ou peso mental logo após acordar. Por isso, o ideal é levantar, hidratar, andar um pouco e retomar a atividade com calma.
+            </p>
+
+            <div class="infoCard">
+              <div class="infoTitle">Resumo rápido</div>
+              <p class="muted">
+                Para a maioria das situações operacionais, 15 a 20 minutos é a faixa mais prudente. Cochilos mais longos aumentam a chance de despertar mais pesado.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="train">
+        <h1>Treino adaptado</h1>
+        <p class="lead">
+          O treino do dia deve respeitar o estado de recuperação. Sono ruim, dor e alta demanda pedem mais técnica, mais controle e menos heroísmo de academia.
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Gerar treino</h2>
+            <div class="formGrid">
+              <label>
+                <span>Faixa de sono</span>
+                <select id="trainBand" aria-label="Faixa de sono">
+                  <option value="green">7 horas ou mais</option>
+                  <option value="yellow">5 até 6h59</option>
+                  <option value="red">Menos de 5 horas</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Objetivo principal</span>
+                <select id="trainGoal" aria-label="Objetivo principal do treino">
+                  <option value="forca">Força</option>
+                  <option value="cond" selected>Condicionamento</option>
+                  <option value="tecnica">Técnica e controle</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Tempo disponível</span>
+                <select id="trainTime" aria-label="Tempo disponível para treino">
+                  <option>20</option>
+                  <option selected>30</option>
+                  <option>40</option>
+                  <option>60</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Equipamento disponível</span>
+                <select id="trainEquip" aria-label="Equipamento disponível">
+                  <option value="corpo">Peso do corpo</option>
+                  <option value="livre">Peso livre</option>
+                  <option value="academia">Academia</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="btnGenTraining">Gerar</button>
+              <button class="btn ghost" id="btnToggleExplain">Ver explicação dos exercícios</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="callout">
+              <strong>RPE:</strong> é a percepção subjetiva de esforço, numa escala de 0 a 10.
+              <br />
+              <strong>4–5:</strong> leve.
+              <strong>6–7:</strong> moderado.
+              <strong>8–9:</strong> alto.
+              <br />
+              Quanto pior o sono e maior a dor, mais conservadora deve ser a sessão.
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Treino do dia</h2>
+            <pre id="trainingOut" class="monoBox">Clique em Gerar.</pre>
+
+            <div class="divider"></div>
+
+            <div id="exerciseHelp" class="hidden">
+              <h3>Explicação rápida dos exercícios</h3>
+              <div class="muted small">Descrição simples para facilitar execução segura e entendimento por quem não domina o nome técnico.</div>
+              <div id="exerciseHelpList" class="helpList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="breath">
+        <h1>Respiração</h1>
+        <p class="lead">
+          Técnicas respiratórias podem ajudar na desaceleração fisiológica e no foco. Elas não substituem avaliação médica ou psicológica quando há sintomas persistentes.
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Configurar</h2>
+            <div class="formGrid">
+              <label>
+                <span>Protocolo</span>
+                <select id="breathMode" aria-label="Protocolo de respiração">
+                  <option value="sigh" selected>Suspiro fisiológico — 2 min</option>
+                  <option value="box">Respiração quadrada — 3 min</option>
+                  <option value="478">4-7-8 — 4 min</option>
+                  <option value="pmr">Relaxamento progressivo — 6 min</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Som do timer</span>
+                <select id="soundOn" aria-label="Som do timer da respiração">
+                  <option value="on" selected>Ligado</option>
+                  <option value="off">Desligado</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="timer">
+              <div class="time" id="breathTime">00:00</div>
+              <div class="actions">
+                <button class="btn" id="breathStart">Iniciar</button>
+                <button class="btn ghost" id="breathPause">Pausar</button>
+                <button class="btn danger ghost" id="breathStop">Parar</button>
+              </div>
+              <div class="muted small" id="breathCue">—</div>
+            </div>
+
+            <div class="callout">
+              Se houver tontura, desconforto, sensação ruim ou piora importante, interrompa e retome a respiração normal.
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Como fazer</h2>
+            <ul class="bullets" id="breathGuide"></ul>
+
+            <div class="infoCard">
+              <div class="infoTitle">Resumo rápido</div>
+              <p class="muted">
+                O objetivo não é “curar” nada em poucos minutos. É criar uma pequena ponte de desaceleração entre o estado de alerta e um estado mais calmo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <section class="view" data-view="caffeine">
+        <h1>Cafeína</h1>
+        <p class="lead">
+          Cafeína pode melhorar alerta por algumas horas, mas não substitui recuperação. Ela mascara fadiga e pode atrapalhar o sono quando usada tarde.
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Calculadora de cafeína</h2>
+            <div class="callout">
+              Selecione a bebida ou fonte consumida, confira a quantidade aproximada de cafeína e registre ao longo do dia.
+            </div>
+
+            <div class="formGrid">
+              <label>
+                <span>Adicionar bebida ou fonte</span>
+                <select id="cafSource" aria-label="Selecionar bebida ou fonte de cafeína">
+                  <option value="cafe-filtrado-240">Café filtrado 240 ml — 95 mg</option>
+                  <option value="espresso-30">Espresso 30 ml — 60 mg</option>
+                  <option value="cafe-forte-240">Café coado forte 240 ml — 120 mg</option>
+                  <option value="cafe-soluvel-240">Café solúvel 240 ml — 60 mg</option>
+                  <option value="cappuccino-240">Cappuccino 240 ml — 75 mg</option>
+                  <option value="cha-preto-240">Chá preto 240 ml — 45 mg</option>
+                  <option value="cha-verde-240">Chá verde 240 ml — 30 mg</option>
+                  <option value="energetico-250">Energético 250 ml — 80 mg</option>
+                  <option value="energetico-473">Energético 473 ml — 160 mg</option>
+                  <option value="cola-350">Refrigerante cola 350 ml — 35 mg</option>
+                  <option value="chocolate-30">Chocolate 30 g — 10 mg</option>
+                  <option value="custom">Outro valor manual</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Quantidade</span>
+                <select id="cafQty" aria-label="Quantidade da bebida selecionada">
+                  <option value="1" selected>1 unidade</option>
+                  <option value="2">2 unidades</option>
+                  <option value="3">3 unidades</option>
+                  <option value="0.5">1/2 unidade</option>
+                </select>
+              </label>
+
+              <label id="cafCustomWrap" class="hidden">
+                <span>Valor manual de cafeína (mg)</span>
+                <input id="cafCustomMg" type="number" min="1" step="1" placeholder="Ex.: 90" aria-label="Valor manual de cafeína em miligramas" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="btnAddCafSource">Adicionar ao dia</button>
+              <button class="btn danger ghost" id="btnClearCafLog">Zerar dia</button>
+            </div>
+
+            <div class="progressCard">
+              <div class="progressHead">
+                <strong>Consumo do dia</strong>
+                <span id="cafDayOut">0 mg</span>
+              </div>
+              <div class="progressTrack" aria-hidden="true">
+                <div class="progressFill" id="cafProgressFill"></div>
+              </div>
+              <div class="progressLabels">
+                <span>0 mg</span>
+                <span>300 mg</span>
+                <span>400 mg</span>
+              </div>
+            </div>
+
+            <div class="listCard">
+              <div class="infoTitle">Registros do dia</div>
+              <div id="cafEntries" class="entryList muted">Nenhum registro ainda.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Exemplos práticos de cafeína</h2>
+            <div class="cards compact">
+              <div class="miniCard"><div class="miniTitle">Café filtrado 240 ml</div><div class="miniBody">Cerca de 95 mg</div></div>
+              <div class="miniCard"><div class="miniTitle">Espresso 30 ml</div><div class="miniBody">Cerca de 60 mg</div></div>
+              <div class="miniCard"><div class="miniTitle">Chá preto 240 ml</div><div class="miniBody">Cerca de 45 mg</div></div>
+              <div class="miniCard"><div class="miniTitle">Energético 250 ml</div><div class="miniBody">Cerca de 80 mg</div></div>
+              <div class="miniCard"><div class="miniTitle">Cola 350 ml</div><div class="miniBody">Cerca de 35 mg</div></div>
+              <div class="miniCard"><div class="miniTitle">Chocolate 30 g</div><div class="miniBody">Cerca de 10 mg</div></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Horário-limite para cafeína</h2>
+            <div class="callout">
+              Informe o horário em que pretende dormir e a janela sem cafeína. O cálculo mostra até que horas vale parar de ingerir cafeína para reduzir o risco de atrapalhar o sono.
+            </div>
+
+            <div class="formGrid">
+              <label>
+                <span>Horário em que pretende dormir</span>
+                <input id="bedTime" type="time" aria-label="Horário em que pretende dormir" />
+              </label>
+
+              <label>
+                <span>Janela sem cafeína</span>
+                <select id="cutHours" aria-label="Janela sem cafeína">
+                  <option value="8" selected>8 horas</option>
+                  <option value="6">6 horas</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="btnCalcCut">Calcular horário-limite</button>
+            </div>
+
+            <pre class="monoBox" id="cutOut">Informe a hora em que pretende dormir para calcular.</pre>
+
+            <div class="divider"></div>
+
+            <div class="range">
+              <div class="rangeRow">
+                <span class="pill green">Até 400 mg/dia</span>
+                <span>Faixa geral frequentemente usada para adultos saudáveis. A sensibilidade individual varia.</span>
+              </div>
+              <div class="rangeRow">
+                <span class="pill yellow">Atenção extra</span>
+                <span>Consumos mais altos e mais tardios aumentam a chance de palpitação, ansiedade, tremor e piora do sono.</span>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Resumo prático:</strong> use cedo, use com propósito e evite depender da cafeína para compensar repetidamente noites ruins.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="disorders">
+        <h1>Distúrbios do sono e alertas</h1>
+        <p class="lead">
+          Esta aba existe para separar orientação geral de sinais que pedem avaliação profissional. Manual bom não brinca de diagnosticar no escuro.
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Distúrbios mais comuns</h2>
+            <div class="cards">
+              <div class="miniCard">
+                <div class="miniTitle">Insônia</div>
+                <div class="miniBody">Dificuldade persistente para iniciar o sono, manter o sono ou voltar a dormir, com impacto no dia seguinte.</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">Apneia obstrutiva do sono</div>
+                <div class="miniBody">Ronco alto, pausas respiratórias, engasgos ou despertares sufocantes durante a noite, com sono não reparador e sonolência diurna.</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">Distúrbio do trabalho em turnos</div>
+                <div class="miniBody">Ocorre quando horários de trabalho e sono entram em conflito com o relógio biológico, gerando insônia e fadiga excessiva.</div>
+              </div>
+              <div class="miniCard">
+                <div class="miniTitle">Outros sinais relevantes</div>
+                <div class="miniBody">Pesadelos frequentes, movimentos estranhos durante o sono, comportamentos noturnos incomuns ou necessidade recorrente de medicação para dormir.</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Sinais de alerta</h2>
+            <ul class="bullets">
+              <li>Ronco alto com pausas respiratórias observadas por outra pessoa.</li>
+              <li>Acordar engasgando, ofegante ou com sensação de sufocamento.</li>
+              <li>Sonolência importante durante o dia, inclusive em situação passiva, reunião, refeição ou direção.</li>
+              <li>Insônia persistente por semanas, com prejuízo de humor, atenção ou funcionamento.</li>
+              <li>Lapsos frequentes de memória, irritabilidade intensa ou queda operacional evidente.</li>
+              <li>Uso frequente de álcool, estimulantes ou medicações para controlar sono e vigília.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Quando procurar especialista</h2>
+            <ul class="bullets">
+              <li>Quando os sintomas persistem por semanas ou estão piorando.</li>
+              <li>Quando o sono ruim compromete trabalho, direção, segurança ou relações pessoais.</li>
+              <li>Quando existe suspeita de apneia, ronco alto com pausas respiratórias ou despertares sufocantes.</li>
+              <li>Quando a fadiga está exigindo cada vez mais cafeína, álcool ou remédio para compensar.</li>
+              <li>Quando ansiedade, humor deprimido ou estresse importante caminham junto com a piora do sono.</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <h2>Base institucional</h2>
+            <p class="muted">
+              No TCC usado como base complementar deste manual, mais de 44% da amostra apresentou sono prejudicado.
+              Entre socorristas, a qualidade do sono foi pior em 58% da amostra, com associação a ansiedade elevada, hábitos inadequados de higiene do sono
+              e insatisfação com camas e colchões dos alojamentos.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="callout">
+              Este site não diagnostica. Ele ajuda a organizar hábitos, decisões e sinais de alerta. Persistência dos sintomas ou risco de segurança exigem avaliação profissional.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="glossary">
+        <h1>Legendas</h1>
+        <p class="lead">Termos usados no manual em linguagem direta.</p>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Glossário</h2>
+            <ul class="bullets">
+              <li><strong>RPE:</strong> percepção subjetiva de esforço, numa escala de 0 a 10.</li>
+              <li><strong>Power Nap:</strong> cochilo curto planejado, geralmente de 15 a 20 minutos.</li>
+              <li><strong>Fragmentação do sono:</strong> sono quebrado por muitos despertares.</li>
+              <li><strong>Latência do sono:</strong> tempo que a pessoa leva para adormecer.</li>
+              <li><strong>Eficiência do sono:</strong> proporção entre tempo na cama e tempo realmente dormindo.</li>
+              <li><strong>Inércia do sono:</strong> lentidão e confusão logo após acordar.</li>
+              <li><strong>Sonolência diurna:</strong> tendência a ficar com sono ou cochilar durante o dia.</li>
+              <li><strong>Ritmo circadiano:</strong> relógio biológico que ajuda a organizar sono e vigília.</li>
+              <li><strong>mg:</strong> miligrama.</li>
+              <li><strong>°C:</strong> graus Celsius.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Como ler o RPE</h2>
+            <div class="callout">
+              <strong>RPE 0:</strong> repouso completo.<br />
+              <strong>RPE 1–2:</strong> esforço muito leve.<br />
+              <strong>RPE 3:</strong> leve.<br />
+              <strong>RPE 4–5:</strong> leve a moderado, já exige atenção, mas ainda é confortável.<br />
+              <strong>RPE 6–7:</strong> moderado a difícil, com esforço bem perceptível.<br />
+              <strong>RPE 8–9:</strong> muito difícil, perto do máximo.<br />
+              <strong>RPE 10:</strong> esforço máximo, impossível sustentar por muito tempo.<br />
+              Em dia de sono ruim, dor ou alta demanda operacional, a tendência deve ser recuar e não acelerar.
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Referências do conteúdo</h2>
+            <p class="muted">
+              O conteúdo foi organizado a partir de recomendações amplamente aceitas sobre duração de sono, higiene do sono, cochilos breves, segurança em trabalho por turnos e sinais de alerta para distúrbios do sono, além do TCC sobre a qualidade subjetiva do sono dos bombeiros do CBMDF.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Manual educativo para apoio à compreensão de sono e prontidão operacional. Não substitui avaliação profissional.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <button class="scrollTop" id="scrollTop" aria-label="Voltar ao topo">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
